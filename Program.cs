@@ -47,6 +47,13 @@ class Program
 
 
         int maradt = aknaDb;
+        int lovesSzam = 0;
+        int talalt = 0;
+
+        Console.Clear();
+        Console.WriteLine("AKNA SEMLEGESITES");
+        Console.WriteLine("Lovesek: 0 | Megmaradt aknak: " + maradt + " | Hatekonysag: 0%");
+        Console.WriteLine();
 
         while (maradt > 0)
         {
@@ -136,14 +143,28 @@ class Program
                 }
             }
 
+            lovesSzam++;
+            Console.Clear();
+
             if (palya[y, x] == 1)
             {
                 palya[y, x] = 2;
+                talalt++;
                 maradt--;
+
+                double hat = 100.0 * talalt / lovesSzam;
+                Console.WriteLine("AKNA SEMLEGESITES");
+                Console.WriteLine($"Lovesek: {lovesSzam} | Megmaradt aknak: {maradt} | Hatekonysag: {hat:0.##}%");
+                Console.WriteLine();
                 Console.WriteLine("Talalat! Az akna semlegesitve.");
             }
             else if (palya[y, x] == 2)
             {
+                double hat = 100.0 * talalt / lovesSzam;
+                Console.WriteLine("AKNA SEMLEGESITES");
+                Console.WriteLine($"Lovesek: {lovesSzam} | Megmaradt aknak: {maradt} | Hatekonysag: {hat:0.##}%");
+                Console.WriteLine();
+                Console.WriteLine("Ezt az aknat mar eltalalta!");
                 Console.WriteLine("Ezt az aknat mar eltalalta!");
             }
             else
@@ -152,6 +173,10 @@ class Program
                 {
                     palya[y, x] = 3;
                 }
+                double hat = 100.0 * talalt / lovesSzam;
+                Console.WriteLine("AKNA SEMLEGESITES");
+                Console.WriteLine($"Lovesek: {lovesSzam} | Megmaradt aknak: {maradt} | Hatekonysag: {hat:0.##}%");
+                Console.WriteLine();
                 Console.WriteLine("Ures mezo.");
 
                 bool vanSzomszed = false;
