@@ -153,6 +153,54 @@ class Program
                     palya[y, x] = 3;
                 }
                 Console.WriteLine("Ures mezo.");
+
+                bool vanSzomszed = false;
+
+                if (y - 1 >= 0 && palya[y - 1, x] == 1)
+                {
+                    Console.WriteLine("Akna eszakra.");
+                    vanSzomszed = true;
+                }
+                if (y - 1 >= 0 && x + 1 < oszlop && palya[y - 1, x + 1] == 1)
+                {
+                    Console.WriteLine("Akna eszakkeletre.");
+                    vanSzomszed = true;
+                }
+                if (x + 1 < oszlop && palya[y, x + 1] == 1)
+                {
+                    Console.WriteLine("Akna keletre.");
+                    vanSzomszed = true;
+                }
+                if (y + 1 < sor && x + 1 < oszlop && palya[y + 1, x + 1] == 1)
+                {
+                    Console.WriteLine("Akna delkeletre.");
+                    vanSzomszed = true;
+                }
+                if (y + 1 < sor && palya[y + 1, x] == 1)
+                {
+                    Console.WriteLine("Akna delre.");
+                    vanSzomszed = true;
+                }
+                if (y + 1 < sor && x - 1 >= 0 && palya[y + 1, x - 1] == 1)
+                {
+                    Console.WriteLine("Akna delnyugatra.");
+                    vanSzomszed = true;
+                }
+                if (x - 1 >= 0 && palya[y, x - 1] == 1)
+                {
+                    Console.WriteLine("Akna nyugatra.");
+                    vanSzomszed = true;
+                }
+                if (y - 1 >= 0 && x - 1 >= 0 && palya[y - 1, x - 1] == 1)
+                {
+                    Console.WriteLine("Akna eszaknyugatra.");
+                    vanSzomszed = true;
+                }
+
+                if (!vanSzomszed)
+                {
+                    Console.WriteLine("A vizsgalt mezokon nincs akna.");
+                }
             }
         }
 
