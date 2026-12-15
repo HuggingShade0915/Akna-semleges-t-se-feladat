@@ -44,5 +44,61 @@ class Program
                 db++;
             }
         }
+
+
+        int maradt = aknaDb;
+
+        while (maradt > 0)
+        {
+            int x = 0;
+            int y = 0;
+
+            while (true)
+            {
+                Console.Write("Loves oszlopa: ");
+                string be1 = Console.ReadLine();
+
+                Console.Write("Loves sora: ");
+                string be2 = Console.ReadLine();
+
+                int o = int.Parse(be1);
+                int s = int.Parse(be2);
+
+                if (o >= 1 && o <= oszlop && s >= 1 && s <= sor)
+                {
+                    x = o - 1;
+                    y = s - 1;
+                    break;
+                }
+                else
+                {
+                    Console.WriteLine("Nem jo koordinata, probald ujra!");
+                }
+            }
+
+            if (palya[y, x] == 1)
+            {
+                palya[y, x] = 2;
+                maradt--;
+                Console.WriteLine("Talalat! Az akna semlegesitve.");
+            }
+            else if (palya[y, x] == 2)
+            {
+                Console.WriteLine("Ezt az aknat mar eltalalta!");
+            }
+            else
+            {
+                if (palya[y, x] == 0)
+                {
+                    palya[y, x] = 3;
+                }
+                Console.WriteLine("Ures mezo.");
+            }
+        }
+
+        Console.WriteLine("Gyozelem! Minden akna semlegesitve lett.");
+
+
+
     }
 }
