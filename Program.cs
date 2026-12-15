@@ -56,10 +56,70 @@ class Program
             while (true)
             {
                 Console.Write("Loves oszlopa: ");
-                string be1 = Console.ReadLine();
+                string be1 = Console.ReadLine().ToLower();
+
+                if (be1 == "exit")
+                {
+                    Console.WriteLine("Kilepett a jatekbol.");
+                    return;
+                }
+
+                if (be1 == "map")
+                {
+                    Console.Write("  ");
+                    for (int j = 1; j <= oszlop; j++)
+                    {
+                        Console.Write(j + " ");
+                    }
+                    Console.WriteLine();
+
+                    for (int i = 0; i < sor; i++)
+                    {
+                        Console.Write((i + 1) + " ");
+                        for (int j = 0; j < oszlop; j++)
+                        {
+                            if (palya[i, j] == 2) Console.Write("X ");
+                            else if (palya[i, j] == 3) Console.Write("o ");
+                            else Console.Write(". ");
+                        }
+                        Console.WriteLine();
+                    }
+                    Console.WriteLine(". erintetlen   o melleloves   X talalat");
+                    continue;
+                }
 
                 Console.Write("Loves sora: ");
-                string be2 = Console.ReadLine();
+                string be2 = Console.ReadLine().ToLower();
+
+                if (be2 == "exit")
+                {
+                    Console.WriteLine("Kilepett a jatekbol.");
+                    return;
+                }
+
+                if (be2 == "map")
+                {
+                    Console.Write("  ");
+                    for (int j = 1; j <= oszlop; j++)
+                    {
+                        Console.Write(j + " ");
+                    }
+                    Console.WriteLine();
+
+                    for (int i = 0; i < sor; i++)
+                    {
+                        Console.Write((i + 1) + " ");
+                        for (int j = 0; j < oszlop; j++)
+                        {
+                            if (palya[i, j] == 2) Console.Write("X ");
+                            else if (palya[i, j] == 3) Console.Write("o ");
+                            else Console.Write(". ");
+                        }
+                        Console.WriteLine();
+                    }
+                    Console.WriteLine(". erintetlen   o melleloves   X talalat");
+                    continue;
+                }
 
                 int o = int.Parse(be1);
                 int s = int.Parse(be2);
@@ -97,6 +157,8 @@ class Program
         }
 
         Console.WriteLine("Gyozelem! Minden akna semlegesitve lett.");
+
+
 
 
 
